@@ -1,59 +1,65 @@
-# Controller Deadzone Control 1.8
+# Controller Deadzone Control 2.6.0
 
-Customize each controller stick's axial (X/Y) or circular (radial) deadzones in Borderlands 2.
+Adjusts the deadzone of each controller stick in Borderlands 2 and Borderlands: The Pre-Sequel.
 
-**Contents:** [Installation](#installation) · [Setup and defaults](#setup-and-defaults) · [Native backend](#native-backend) · [TPS crash recovery](#tps-crash-recovery) · [Troubleshooting](#troubleshooting)
+## Install
 
-## Installation
+You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for your game.
 
-1. Install PythonSDK and Willow2 Mod Manager; exit the game before updating.
-2. Back up `sdk_mods/ControllerDeadzone/` and your saved `ControllerDeadzone.json`.
-3. Extract the matching **Player ZIP** to `Borderlands 2/sdk_mods/`, replacing the old mod folder and removing duplicates. Do not replace shared SDK DLLs.
-4. Confirm `sdk_mods/ControllerDeadzone/__init__.py`, then launch the game and enable the mod.
+1. Close the game.
+2. Delete the `sdk_mods/ControllerDeadzone` folder if you have an older version. This matters: the game would keep loading that folder instead of the new file. Your settings are stored separately and are kept.
+3. Download `ControllerDeadzone.sdkmod` from the [Releases page](https://github.com/PeytonBlakeslee/ControllerDeadzone/releases) and put it in the game's `sdk_mods` folder. Do not unzip it.
+4. Start the game and open the Mods menu. Enable Controller Deadzone Control if it isn't already.
 
-Saved settings are preserved on upgrade. To **roll back**, exit the game and restore your folder/settings backup. To **uninstall**, disable the mod, allow any pending restoration warning to resolve if possible, exit, and remove the folder.
+Versions before 2.6.0 are ZIP files instead; extract those into `sdk_mods`. GitHub's own "Source code" downloads can't be installed.
 
-## Setup and defaults
+To uninstall, close the game and delete `ControllerDeadzone.sdkmod`.
 
-1. Select **Enable Axial Deadzone** or **Enable Radial Deadzone**. Only one mode can be active.
-2. Open the matching **Axial Settings** or **Radial Settings** page; adjust the **Left Stick** and **Right Stick** independently.
-3. Find input-switching and backend options under **General → Advanced Settings**.
+## Settings
 
-| Option | Default |
-| --- | --- |
-| Axial mode | Off |
-| Axial X/Y thresholds, each stick | 10% / 10%; both sticks enabled |
-| Radial mode | On |
-| Radial inner / outer, each stick | 10% / 100%; both sticks enabled |
-| Keyboard & Mouse Priority | On |
-| Controller Wake | 5% |
-| Native Input Backend (BL2 or TPS) | Off |
+Changes apply immediately. Disabling the mod restores the game's own values.
 
-**Axial** adjusts horizontal and vertical thresholds separately. **Radial** ignores motion inside the inner circle and reaches full output at the outer limit. Outer must exceed inner unless both equal 100%; 100% inner blocks the stick. Mixed keyboard/mouse protection remains partly active even when Priority is Off.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Deadzone Type | Radial | **Radial** is a circle around the center. **Axial** has separate horizontal and vertical values. **Off** uses the game's own deadzones. |
 
-**Reset to Defaults** is under **General**.
+**Radial Settings**, for each stick:
 
-## Native backend
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Enabled | On | When off, the stick uses the game's own deadzones. |
+| Inner Deadzone | 10% | How far to move the stick before it does anything. 100% disables the stick. |
+| Outer Limit | 100% | How far to move the stick to reach full speed. Has no effect if not above the inner deadzone. |
 
-The optional C++ backend is Off by default. Ordinary radial processing uses Python, while axial filtering uses the game's native behavior. Recoverable backend errors can fall back to Python, **but a native access violation can crash the game before fallback**.
+**Axial Settings**, for each stick:
 
-TPS exposes a separate **Native Input Backend (Experimental)** option. Physical-controller and native TPS behavior have not been verified. Leave it Off unless you accept the risk of input problems or a crash.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Enabled | On | When off, the stick uses the game's own deadzones. |
+| Horizontal / Vertical Deadzone | 10% | How far to move the stick in that direction before it does anything. 100% disables the direction. |
 
-Input fields changed by the mod are restored when possible on disable or input rebuild. If restoration cannot be verified, a warning may remain; restart the game if input stays affected.
+**Keyboard & Mouse Settings**, only used by the radial type:
 
-## TPS crash recovery
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Keyboard & Mouse Priority | On | While you use the keyboard and mouse, only switch back once a stick moves past the Controller Wake distance. |
+| Controller Wake | 15% | That distance. Has no effect if below the inner deadzone. |
 
-1. Close TPS completely and back up its `ControllerDeadzone.json` settings file.
-2. Inside `"options"`, change `"tps_experimental_native_radial"` to `false`, or restore the settings backup from before enabling the backend.
-3. Save valid JSON, restart TPS, and leave the experimental backend Off.
+**Reset to Defaults** opens a page with a button to reset everything.
 
-## Troubleshooting
+## Which values should I use?
 
-- **Missing mod:** Verify `sdk_mods/ControllerDeadzone/__init__.py` and remove duplicate installs.
-- **Unexpected stick response:** Check the active mode and stick settings; compare with the mod disabled, then try the Python backend.
-- **Settings missing:** Restore `ControllerDeadzone.json` from backup.
-- **Input remains changed after disabling:** Let cleanup finish if possible, then restart the game.
+- **Drift:** raise the inner deadzone until the camera stops moving by itself, then add 2-3%.
+- **Slow or unresponsive aiming:** lower the inner deadzone.
+- **Can't sprint or turn at full speed:** lower the outer limit to 90-95%.
 
-**Compatibility:** Windows BL2 is the primary target. Co-op input isolation, controller reconnect edge cases, Proton/Wine, and TPS gameplay remain unverified; native Linux BL2 is unsupported by this Windows package.
+## If something goes wrong
 
-[Compatibility and outstanding tests](https://github.com/PeytonBlakeslee/ControllerDeadzone/blob/main/docs/COMPATIBILITY.md) · [Report an issue](https://github.com/PeytonBlakeslee/ControllerDeadzone/issues) with versions, controller model, settings, reproduction steps, and a short redacted SDK log.
+- **The mod isn't in the menu, or it's still the old version:** make sure there's only one copy in `sdk_mods`. Delete any `ControllerDeadzone` folder.
+- **Settings were reset:** the settings file was damaged. A copy is kept as `sdk_mods/settings/ControllerDeadzone.json.bak`.
+- **The sticks still feel wrong:** set the type to Off to compare. Steam Input and controller software can add their own deadzones before the game sees anything.
+- **Anything else:** [Report it](https://github.com/PeytonBlakeslee/ControllerDeadzone/issues) with the game, what you did, whether you were alone or in co-op, and the matching lines from `Binaries/Win32/Plugins/unrealsdk.log`. Remove personal names and paths first.
+
+## Compatibility
+
+Borderlands 2 and Borderlands: The Pre-Sequel on Windows, in single player. It only changes your own input. Co-op is untested. It works together with Controller Manager and OmniMovement. Proton and Wine are untested.

@@ -1,23 +1,30 @@
-# Controller Deadzone Control: Release History
+# Changelog
 
-This is the concise player-facing changelog. Detailed historical development and validation records remain in the private development archive and are not included in this clean production history. The approved source, Release notes, and original manifest provide public release provenance.
+## 2.6.0
 
-## 1.8 (stable)
+Changes since 1.8.
 
-- Promotes the accepted 1.7.2-beta.3 controller filtering and recovery behavior to the stable 1.8 milestone, without additional gameplay or native-API changes.
-- Updates player-facing version metadata, compatibility documentation and matching regression assertions.
-- Win32 frontend/native regressions, compiled extension and installation package passed exact-commit RC verification. Final Windows gameplay acceptance, host/client isolation and TPS native safety remain unverified.
+A rewrite based on how the games handle controller input. Your settings are kept.
 
-## 1.7.2-beta.3 (release candidate)
+### Install
+- The mod is now a single `ControllerDeadzone.sdkmod` file. **Delete the old `sdk_mods/ControllerDeadzone` folder**, or the game keeps loading the old version.
 
-- Reconciled the accepted player source and corresponding optional native backend source on the private release-preparation branch.
-- Preserved per-stick axial/radial behavior, mixed keyboard/controller protections, cleanup, fallback and existing saved option identities.
-- Clarified labels for axial/radial selection, controller wake, mixed input and the experimental backend.
-- Corrected the displayed name to **Controller Deadzone Control**. No gameplay or native API change is claimed for this UI correction.
-- Experimental TPS support remains **unverified** with physical controllers; opting into TPS native processing may crash.
+### Fixed
+- Stick drift inside a radial deadzone no longer makes the game think the controller is in use, which switched button prompts and devices.
+- Radial deadzones work with every controller layout. Southpaw and others used to be unsupported.
+- The radial deadzone still applies to the left stick while movement keys are held.
+- A damaged settings file is backed up and replaced, instead of keeping the mod from saving.
 
-## Earlier 1.7.x / 1.6.x / 1.4.x work
+### Changed
+- The Pre-Sequel is fully supported.
+- One **Deadzone Type** option replaces the two switches for radial and axial, and the option names are clearer.
+- **Keyboard & Mouse Priority** only depends on how far the stick moves, and only affects the radial type.
+- **Controller Wake** now defaults to 15% instead of 5%, which was below the default deadzone and so did nothing. A value you have already saved is kept.
+- Radial deadzones run one short function per frame, axial ones nothing.
 
-The historical development log documents controller identification, per-stick filters, radial math, engine-field ownership/restoration, recovery after input rebuilds, native backend verification and backwards-compatible settings. These historical changes are not being relabeled as newly verified releases.
+### Removed
+- The optional C++ backend. It is no longer needed, and it could crash the game.
 
-The Player ZIP version, original build commit, native binary hash, and recorded acceptance status are documented by the Release notes and accompanying `.manifest.json` and `.sha256` files.
+## 1.8
+
+See the [release notes](https://github.com/PeytonBlakeslee/ControllerDeadzone/releases/tag/v1.8).

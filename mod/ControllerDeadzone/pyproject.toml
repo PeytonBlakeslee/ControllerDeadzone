@@ -1,8 +1,8 @@
 [project]
 name = "controller_deadzone"
-version = "1.8"
+version = "2.6.0"
 authors = [{ name = "Peyton Blakeslee" }]
-description = "BL2 controller deadzone control with per-stick settings; TPS support is experimental."
+description = "Adjust the deadzone of each controller stick. Smooth radial or per-axis, with drift protection."
 
 [tool.sdkmod]
 name = "Controller Deadzone Control"
