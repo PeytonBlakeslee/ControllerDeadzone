@@ -1,6 +1,10 @@
 ![Controller Deadzone Control](assets/banner.svg)
 
+[![Latest release](https://img.shields.io/github/v/release/PeytonBlakeslee/ControllerDeadzone?label=release)](https://github.com/PeytonBlakeslee/ControllerDeadzone/releases/latest) ![Games: Borderlands 2 and The Pre-Sequel](https://img.shields.io/badge/games-BL2%20%7C%20TPS-orange) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Adjusts the deadzone of each controller stick in Borderlands 2 and Borderlands: The Pre-Sequel.
+
+**[Download](https://github.com/PeytonBlakeslee/ControllerDeadzone/releases/latest)** · [Installation](#installation) · [User guide](mod/ControllerDeadzone/README.md) · [Report a problem](https://github.com/PeytonBlakeslee/ControllerDeadzone/issues)
 
 ## Features
 
@@ -21,7 +25,15 @@ You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for
 
 Versions before 2.6.0 are ZIP files instead; extract those into `sdk_mods`. GitHub's own "Source code" downloads can't be installed.
 
-## Settings and help
+## Main settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Deadzone Type | Radial | Radial, Axial, or Off for the game's own deadzones. |
+| Inner Deadzone | 10% | How far to move the stick before it does anything. |
+| Outer Limit | 100% | How far to move the stick to reach full speed. |
+| Keyboard & Mouse Priority | On | Ignores stick drift while you use the keyboard and mouse. |
+| Controller Wake | 15% | How far to move a stick to switch back to the controller. |
 
 The [user guide](mod/ControllerDeadzone/README.md) explains every setting and what to do when something goes wrong.
 
