@@ -36,6 +36,7 @@ from itertools import chain
 from math import copysign, hypot, sqrt
 from typing import TYPE_CHECKING, Any, NamedTuple
 
+from unrealsdk import logging
 from unrealsdk.unreal import UObject, WeakPointer
 
 if TYPE_CHECKING:
@@ -273,10 +274,11 @@ class ObjectOwner:
 class NativeField:
     """A float on a shared input device definition, which we can overwrite and later restore."""
 
-    __slots__ = ("_data", "_device", "_header", "_index", "_name", "_original", "_stored", "_written")
+    __slots__ = ("_axis", "_count", "_data", "_device", "_header", "_index", "_name", "_original", "_stored", "_written")
 
     def __init__(self, device: UObject, index: int, name: str) -> None:
         self._device = WeakPointer(device)
+        self._axis = str(device.Axes[index].AxisName)
         self._index = index
         self._name = name
         self._original: float | None = None
@@ -304,6 +306,7 @@ class NativeField:
                     )
                     if stored.value == getattr(device.Axes[index], name):
                         self._header, self._data, self._stored = header, header.data, stored
+                        self._count = header.count
         except (AttributeError, TypeError, ValueError):
             pass
 
@@ -314,18 +317,18 @@ class NativeField:
             header is None
             or self._device() is None
             or header.data != self._data
-            or header.count <= self._index
+            or header.count != self._count
         ):
             return None
         return self._stored
 
     def _row(self) -> Any | None:
         device = self._device()
-        return None if device is None else device.Axes[self._index]
-
-    def is_alive(self) -> bool:
-        """Checks if the device definition still exists."""
-        return self._device() is not None
+        if device is not None and self._index < len(device.Axes):
+            row = device.Axes[self._index]
+            if str(row.AxisName) == self._axis:
+                return row
+        return None
 
     def original(self) -> float:
         """Gets the value the field has without us."""
@@ -345,19 +348,28 @@ class NativeField:
             stored.value = value
             self._written = stored.value
             return
-        self._original = self.original()
         row = self._row()
+        if row is None:
+            raise RuntimeError("Input device axes changed during a deadzone update")
+        current = getattr(row, self._name)
+        if self._original is None or current != self._written:
+            self._original = current
         setattr(row, self._name, value)
         # Read back, since the field only holds a 32 bit float
         self._written = getattr(row, self._name)
 
     def restore(self) -> None:
         """Puts the original value back, unless something else has changed the field since."""
+        if self._original is None:
+            return
         row = self._row()
-        if row is not None and self._original is not None:
-            original = self.original()
-            if getattr(row, self._name) != original:
-                setattr(row, self._name, original)
+        device = self._device()
+        if row is None and device is not None:
+            matches = [r for r in device.Axes if str(r.AxisName) == self._axis]
+            if len(matches) == 1:
+                row = matches[0]
+        if row is not None and getattr(row, self._name) == self._written:
+            setattr(row, self._name, self._original)
         self._original = self._written = None
 
 
@@ -643,7 +655,7 @@ class StickEngine:
     def _get_field(self, axis: Axis, name: str) -> NativeField:
         key = (axis.device._get_address(), axis.index, name)
         native = self._fields.get(key)
-        if native is None or not native.is_alive():
+        if native is None:
             native = self._fields[key] = NativeField(axis.device, axis.index, name)
         return native
 
@@ -662,6 +674,9 @@ class StickEngine:
             kbm_threshold: How far to move a stick to take over from the keyboard and mouse, or None
                            to not treat them specially.
         """
+        # Retire moved rows before a new layout captures their modified values.
+        if any(native._row() is None for native in self._fields.values()):
+            self.release()
         self.owner = pi._get_address()
         self._owner_check = ObjectOwner(pi)
         self.radial_sticks = []
@@ -769,5 +784,8 @@ class StickEngine:
         self._owner_check = None
         self.owner = 0
         for native in self._fields.values():
-            native.restore()
+            try:
+                native.restore()
+            except Exception as exc:
+                logging.warning(f"[Controller Deadzone] Could not restore one axis field: {exc}")
         self._fields.clear()

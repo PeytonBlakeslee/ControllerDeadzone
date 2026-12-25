@@ -1,6 +1,6 @@
 [project]
 name = "controller_deadzone"
-version = "2.6.0"
+version = "2.6.1"
 authors = [{ name = "Peyton Blakeslee" }]
 description = "Adjust the deadzone of each controller stick. Smooth radial or per-axis, with drift protection."
 

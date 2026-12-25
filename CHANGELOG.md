@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.1
+
+Restore deadzones and speeds by axis when the input table changes. Reset to Defaults now applies every setting in one update.
+
 ## 2.6.0
 
 Changes since 1.8.

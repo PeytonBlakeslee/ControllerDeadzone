@@ -292,9 +292,11 @@ class DeadzoneMod(Mod):
 
     def reset_settings(self) -> None:
         """Resets all options to their defaults."""
-        for option in self.options:
-            if isinstance(option, ValueOption):
-                option.value = option.default_value
+        # All settings share the same refresh. Apply the complete snapshot once.
+        for option in ALL_OPTIONS:
+            object.__setattr__(option, "value", option.default_value)
+        if self.is_enabled:
+            self.on_enable()
         self.save_settings()
 
 

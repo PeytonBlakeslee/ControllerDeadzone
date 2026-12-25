@@ -1,4 +1,4 @@
-# Controller Deadzone Control 2.6.0
+# Controller Deadzone Control 2.6.1
 
 Adjusts the deadzone of each controller stick in Borderlands 2 and Borderlands: The Pre-Sequel.
 
