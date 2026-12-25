@@ -7,13 +7,15 @@ Adjusts the deadzone of each controller stick in Borderlands 2 and Borderlands: 
 You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for your game.
 
 1. Close the game.
-2. Delete the `sdk_mods/ControllerDeadzone` folder if you have an older version. This matters: the game would keep loading that folder instead of the new file. Your settings are stored separately and are kept.
-3. Download `ControllerDeadzone.sdkmod` from the [Releases page](https://github.com/PeytonBlakeslee/ControllerDeadzone/releases) and put it in the game's `sdk_mods` folder. Do not unzip it.
+2. If you have an older version, delete the `ControllerDeadzone` folder and `ControllerDeadzone.sdkmod` from `sdk_mods`, whichever you have. Your settings are stored separately and are kept.
+3. Download **one** of these from the [Releases page](https://github.com/PeytonBlakeslee/ControllerDeadzone/releases). Both contain the same mod:
+   - **`ControllerDeadzone.sdkmod`** (recommended): put the file in the game's `sdk_mods` folder. Do not unzip it.
+   - **ZIP**, the folder version: extract it into `sdk_mods`, so that `sdk_mods/ControllerDeadzone/__init__.py` exists.
 4. Start the game and open the Mods menu. Enable Controller Deadzone Control if it isn't already.
 
-Versions before 2.6.0 are ZIP files instead; extract those into `sdk_mods`. GitHub's own "Source code" downloads can't be installed.
+Do not install both: the game would only load the folder. Versions before 2.6.0 only come as a ZIP. GitHub's own "Source code" downloads can't be installed.
 
-To uninstall, close the game and delete `ControllerDeadzone.sdkmod`.
+To uninstall, close the game and delete `ControllerDeadzone.sdkmod` or the `ControllerDeadzone` folder from `sdk_mods`.
 
 ## Settings
 
@@ -55,7 +57,7 @@ Changes apply immediately. Disabling the mod restores the game's own values.
 
 ## If something goes wrong
 
-- **The mod isn't in the menu, or it's still the old version:** make sure there's only one copy in `sdk_mods`. Delete any `ControllerDeadzone` folder.
+- **The mod isn't in the menu, or it's still the old version:** make sure `sdk_mods` contains either `ControllerDeadzone.sdkmod` or the `ControllerDeadzone` folder, and only one of them.
 - **Settings were reset:** the settings file was damaged. A copy is kept as `sdk_mods/settings/ControllerDeadzone.json.bak`.
 - **The sticks still feel wrong:** set the type to Off to compare. Steam Input and controller software can add their own deadzones before the game sees anything.
 - **Anything else:** [Report it](https://github.com/PeytonBlakeslee/ControllerDeadzone/issues) with the game, what you did, whether you were alone or in co-op, and the matching lines from `Binaries/Win32/Plugins/unrealsdk.log`. Remove personal names and paths first.

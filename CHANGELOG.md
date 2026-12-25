@@ -7,7 +7,7 @@ Changes since 1.8.
 A rewrite based on how the games handle controller input. Your settings are kept.
 
 ### Install
-- The mod is now a single `ControllerDeadzone.sdkmod` file. **Delete the old `sdk_mods/ControllerDeadzone` folder**, or the game keeps loading the old version.
+- Available as a single `ControllerDeadzone.sdkmod` file, or as a ZIP with the mod's folder. Use only one. **Delete the old `sdk_mods/ControllerDeadzone` folder first**, or the game may keep loading the old version.
 
 ### Fixed
 - Stick drift inside a radial deadzone no longer makes the game think the controller is in use, which switched button prompts and devices.
